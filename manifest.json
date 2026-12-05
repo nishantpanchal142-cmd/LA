@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "ExamEdge",
+  "version": "1.1.0",
+  "description": "Turn long study text into a summary, highlights, practice questions and downloadable notes.",
+  "action": { "default_popup": "popup.html", "default_title": "ExamEdge" },
+  "permissions": ["activeTab", "scripting"]
+}

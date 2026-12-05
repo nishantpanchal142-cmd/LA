@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExamEdge</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>ExamEdge</h1>
+  <p>Paste text or select it on the page. Get exam-ready notes.</p>
+</header>
+
+<div id="mic" hidden>
+  <span id="mic-state">Mic off</span>
+  <button id="mic-toggle" class="quiet">Start mic</button>
+  <p class="hint">Say: summary, highlight, questions, quiz me, read it, stop, next, reveal, true, false, or a letter A to D.</p>
+</div>
+
+<textarea id="input" placeholder="Paste your study text here, or leave empty to use the text you selected on the page."></textarea>
+
+<div class="row">
+  <button id="summary" class="primary">Summary</button>
+  <button id="highlight">Highlight on page</button>
+</div>
+<div class="row">
+  <select id="qtype" aria-label="Question type">
+    <option value="mixed">Mixed questions</option>
+    <option value="short">Short answer</option>
+    <option value="blank">Fill in the blank</option>
+    <option value="mcq">Multiple choice</option>
+    <option value="tf">True or false</option>
+  </select>
+  <button id="qa" class="primary">Generate Q&amp;A</button>
+</div>
+<div class="row">
+  <button id="quiz">Quiz me</button>
+  <button id="read">Read aloud</button>
+</div>
+<div class="row">
+  <button id="voice">Voice mode</button>
+  <select id="lang" aria-label="Voice language">
+    <option value="en-US">English (US)</option>
+    <option value="en-IN">English (India)</option>
+    <option value="hi-IN">Hindi</option>
+    <option value="es-ES">Spanish</option>
+    <option value="fr-FR">French</option>
+    <option value="de-DE">German</option>
+  </select>
+</div>
+<div class="row">
+  <button id="pdf">Download notes (PDF)</button>
+  <button id="clear" class="quiet">Clear highlights</button>
+</div>
+
+<div id="status" role="status" aria-live="polite"></div>
+<section id="output" hidden></section>
+
+<script src="nlp.js"></script>
+<script src="pdf.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
