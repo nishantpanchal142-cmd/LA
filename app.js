@@ -1,0 +1,14 @@
+const $=id=>document.getElementById(id), out=$("output"), statusEl=$("status");
+const say=(m,e=false)=>{statusEl.textContent=m;statusEl.className=e?"error":""};
+function show(title,node){out.hidden=false;out.replaceChildren(Object.assign(document.createElement("h2"),{textContent:title}),node)}
+function list(items){const l=document.createElement("ul");items.forEach(t=>{const li=document.createElement("li");li.textContent=t;l.append(li)});return l}
+function need(){const t=$("input").value.trim();if(t.split(/\s+/).length<25){say("Please paste at least about 25 words of study text.",true);return null}say("");return t}
+function updateCount(){const n=$("input").value.trim().split(/\s+/).filter(Boolean).length;$("wordcount").textContent=`${n} ${n===1?"word":"words"}`}
+$("input").addEventListener("input",updateCount);
+$("clear").onclick=()=>{$("input").value="";updateCount();out.hidden=true;say("Text cleared.")};
+$("summary").onclick=()=>{const t=need();if(t)show("Your summary",list(EE.summary(t)))};
+$("highlight").onclick=()=>{const t=need();if(!t)return;const wrap=document.createElement("div"),l=document.createElement("ul");EE.highlights(t).forEach(s=>{const li=document.createElement("li"),m=document.createElement("mark");m.textContent=s;li.append(m);l.append(li)});wrap.append(l);show("Key points to remember",wrap)};
+function qaNode(qs){const ol=document.createElement("ol");qs.forEach(x=>{const li=document.createElement("li");li.append(Object.assign(document.createElement("div"),{textContent:x.q}));if(x.options){const u=document.createElement("ul");u.className="opts";x.options.forEach(o=>{const z=document.createElement("li");z.textContent=o;u.append(z)});li.append(u)}const d=document.createElement("details"),s=document.createElement("summary");s.textContent="Show answer";d.append(s,Object.assign(document.createElement("div"),{textContent:x.a}));li.append(d);ol.append(li)});return ol}
+$("qa").onclick=()=>{const t=need();if(!t)return;const qs=EE.questions(t,$("qtype").value,6);if(!qs.length){say("Not enough material for that question type. Try Mixed or paste more text.",true);return}show("Practice questions",qaNode(qs))};
+$("pdf").onclick=()=>{const t=need();if(!t)return;const qs=EE.questions(t,"mixed",8),qLines=qs.flatMap((x,i)=>[`Q${i+1}. ${x.q}`,...(x.options||[]).map(o=>"     "+o),`Answer: ${x.a}`]);const blob=makePDF("ExamEdge Study Notes",[{h:"Summary",items:EE.summary(t).map(s=>"- "+s)},{h:"Key points",items:EE.highlights(t).map(s=>"- "+s)},{h:"Practice questions",items:qLines}]);const url=URL.createObjectURL(blob),a=Object.assign(document.createElement("a"),{href:url,download:"examedge-notes.pdf"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);say("Your PDF is ready. Check your Downloads folder.")};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

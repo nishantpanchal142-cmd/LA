@@ -1,0 +1,10 @@
+{
+  "name": "ExamEdge Study Assistant",
+  "short_name": "ExamEdge",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#46627f",
+  "description": "Turn study text into summaries, key points and practice questions."
+}
